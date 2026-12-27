@@ -1,28 +1,17 @@
 class Solution {
-    private int n;
     public int maxProfit(int[] prices) {
-        n = prices.length;
-        int[][][] dp = new int[n][2][3];
-        for(int i=0; i<n; i++){
-            for(int j=0; j<2; j++) {
-                Arrays.fill(dp[i][j],-1);
-            }
-        }
-        return solve(prices, dp, 0, 1, 0);
-    }
+        int buy1 = Integer.MIN_VALUE;
+        int sell1 = 0;
+        int buy2 = Integer.MIN_VALUE;
+        int sell2 = 0;
 
-    private int solve(int[] prices, int[][][] dp, int idx, int buy, int tran) {
-        if(idx>=n || tran>=2) return 0;
-        if(dp[idx][buy][tran]!=-1) return dp[idx][buy][tran];
-
-        int profit = 0;
-        if(buy==1) {
-            profit = Math.max(-prices[idx]+solve(prices, dp, idx+1, 0, tran),
-                                solve(prices, dp, idx+1, 1, tran));
-        } else {
-            profit = Math.max(prices[idx]+solve(prices, dp, idx+1, 1, tran+1),
-                                solve(prices, dp, idx+1, 0, tran));
+        for(int price : prices) {
+            buy1 = Math.max(buy1, -price);
+            sell1 = Math.max(sell1, price+buy1);
+            buy2 = Math.max(buy2, sell1-price);
+            sell2 = Math.max(sell2, price+buy2);
         }
-        return dp[idx][buy][tran]=profit;
+
+        return sell2;
     }
 }
