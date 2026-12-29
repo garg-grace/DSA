@@ -19,6 +19,6 @@ class Solution {
                 dp[mask|(1<<i)] = (dp[mask]+matchsticks[i])%side;
             }
         }
-        return dp[(1<<n)-1] != -1;
+        return dp[(1<<n)-1] == 0;
     }
 }
