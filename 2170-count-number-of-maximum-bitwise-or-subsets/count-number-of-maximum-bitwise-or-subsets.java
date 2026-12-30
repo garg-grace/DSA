@@ -1,18 +1,16 @@
 class Solution {
     public int countMaxOrSubsets(int[] nums) {
         int n = nums.length;
-        int maxXor = 0;
-        for(int num : nums) maxXor|=num;
+        int maxOr = 0;
+        for(int num : nums) maxOr|=num;
         int cnt = 0;
+        int[] dp  = new int[1<<n];
 
-        for(int mask=0; mask<(1<<n); mask++) {
-            int xor = 0;
-            for(int i=0; i<n; i++) {
-                if((mask&(1<<i)) == 0) continue;
-
-                xor|=nums[i];
-            }
-            if(xor==maxXor) cnt++;
+        for(int mask=1; mask<(1<<n); mask++) {
+            int restOr = dp[mask&(mask-1)];
+            int i = nums[Integer.numberOfTrailingZeros(mask)];
+            dp[mask] = (restOr|i);
+            if(dp[mask]==maxOr) cnt++;
         }
 
 
