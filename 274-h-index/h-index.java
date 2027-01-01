@@ -1,28 +1,24 @@
 class Solution {
     public int hIndex(int[] citations) {
         int n = citations.length;
-        int low = 0;
-        int high=n;
-        int res=0;
+        int[] buckets = new int[n + 1];
 
-        while(low<=high) {
-            int mid = low+(high-low)/2;
-            if(isHindex(citations, mid)) {
-                res=mid;
-                low = mid+1;
+        for (int c : citations) {
+            if (c >= n) {
+                buckets[n]++;
             } else {
-                high = mid-1;
+                buckets[c]++;
             }
         }
-        return res;  
-    }
-    private boolean isHindex(int[] nums, int val) {
-        int cnt = 0;
-        for(int num : nums) {
-            if(num>=val) {
-                cnt++;
+
+        int papers = 0;
+        for (int h = n; h >= 0; h--) {
+            papers += buckets[h];
+            if (papers >= h) {
+                return h;
             }
         }
-        return cnt>=val;
+
+        return 0;
     }
 }
