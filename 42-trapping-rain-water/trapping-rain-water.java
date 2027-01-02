@@ -1,21 +1,20 @@
 class Solution {
     public int trap(int[] height) {
-        int n = height.length;
-        int[] maxSuffix = new int[n];
-        int[] maxPrefix = new int[n];
-
-
-        for(int i=1; i<n-1; i++) {
-            maxPrefix[i] = Math.max(maxPrefix[i-1], height[i-1]);
-            maxSuffix[n-i-1] = Math.max(maxSuffix[n-i], height[n-i]);
-        }
-        
+        int left=0, right=height.length-1;
+        int leftMax=height[left], rightMax=height[right];
         int res = 0;
-        for(int i=1; i<n-1; i++) {
-            // System.out.println(i+" "+maxSuffix[i]+" "+maxPrefix[i]);
-            int wall =Math.min(maxSuffix[i],maxPrefix[i]);
-            if(wall>height[i]) res += wall-height[i];
+
+        while(left<right) {
+            if(leftMax<rightMax) {
+                left++;
+                leftMax=Math.max(leftMax, height[left]);
+                res+=(leftMax-height[left]);
+            } else {
+                right--;
+                rightMax=Math.max(rightMax,height[right]);
+                res+=(rightMax-height[right]);
+            }
         }
-        return res;
+        return res;   
     }
 }
